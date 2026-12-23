@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -26,7 +26,7 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
   final _durationController = TextEditingController();
 
   final _catalogService = CatalogService();
-  File? _image;
+  List<int>? _imageBytes;
   String? _existingImageBase64;
   bool _isLoading = false;
 
@@ -65,8 +65,8 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
     );
 
     if (pickedFile != null) {
-      final file = File(pickedFile.path);
-      final sizeInMB = await file.length() / (1024 * 1024);
+      final bytes = await pickedFile.readAsBytes();
+      final sizeInMB = bytes.length / (1024 * 1024);
 
       if (sizeInMB > 5) {
         if (!mounted) return;
@@ -77,7 +77,7 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
       }
 
       setState(() {
-        _image = file;
+        _imageBytes = bytes;
       });
     }
   }
@@ -91,9 +91,8 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
 
     try {
       String? imageBase64;
-      if (_image != null) {
-        final bytes = await _image!.readAsBytes();
-        imageBase64 = base64Encode(bytes);
+      if (_imageBytes != null) {
+                imageBase64 = base64Encode(_imageBytes!);
       } else if (_isEditing) {
         imageBase64 = _existingImageBase64;
       }
@@ -248,12 +247,12 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
                 icon: const Icon(Icons.image),
                 label: const Text('Seleccionar imagen'),
               ),
-              if (_image != null) ...[
+              if (_imageBytes != null) ...[
                 const SizedBox(height: 25),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.file(
-                    _image!,
+                  child: Image.memory(
+                    Uint8List.fromList(_imageBytes!),
                     height: 200,
                     fit: BoxFit.cover,
                   ),
