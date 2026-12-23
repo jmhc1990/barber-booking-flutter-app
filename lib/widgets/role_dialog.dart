@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../models/user.dart';
-import '../../models/staff.dart';
-import '../../services/user_service.dart';
+import '../core/theme/app_colors.dart';
+import '../models/user.dart';
+import '../models/staff.dart';
+import '../services/user_service.dart';
 
 class RoleDialog {
   static Future<void> show(BuildContext context, ModeloUsuario user) async {

@@ -10,7 +10,9 @@ import '../booking/my_appointments_screen.dart';
 import '../services/services_list_screen.dart';
  
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.haReservadoAntes = false});
+
+  final bool haReservadoAntes;
  
   static const Color gold = AppColors.gold;
  
@@ -26,8 +28,7 @@ class HomeScreen extends StatelessWidget {
     final textColor   = isDark ? Colors.white : AppColors.black;
     final subColor    = isDark ? Colors.white60 : Colors.black54;
  
-    // LÓGICA TEMPORAL
-    bool haReservadoAntes = false;
+    // Datos de ejemplo hasta conectar el historial real.
     String nombreBarbero = "David";
     int puntosFidelidad = 4;
  

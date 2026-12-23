@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:style_sync/design%20figma/auth_access/reservation_canceled_screen.dart';
+import 'reservation_canceled_screen.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/appointments.dart';
 import '../../models/services.dart';

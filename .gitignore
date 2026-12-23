@@ -54,10 +54,5 @@ GoogleService-Info.plist
 *.env
 lib/firebase_options.dart
 
-# Playwright
-node_modules/
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
+# Accesos directos de Windows
+*.lnk

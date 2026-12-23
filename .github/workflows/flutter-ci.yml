@@ -1,0 +1,77 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # lib/firebase_options.dart no se sube al repo porque lo genera
+      # flutterfire configure con el proyecto Firebase de cada entorno.
+      # Para que el análisis estático pueda compilar main.dart en CI se
+      # genera un stub sin credenciales reales. Nunca se usa para ejecutar
+      # la app ni contiene claves válidas.
+      - name: Generate CI stub for firebase_options.dart
+        run: |
+          cat > lib/firebase_options.dart <<'DART'
+          import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+          import 'package:flutter/foundation.dart'
+              show defaultTargetPlatform, kIsWeb, TargetPlatform;
+
+          /// Stub generado solo en CI para el análisis estático.
+          /// En local lo genera `flutterfire configure`.
+          class DefaultFirebaseOptions {
+            static FirebaseOptions get currentPlatform {
+              if (kIsWeb) {
+                throw UnsupportedError('Stub de CI, sin configuración web.');
+              }
+              switch (defaultTargetPlatform) {
+                case TargetPlatform.android:
+                  return android;
+                case TargetPlatform.iOS:
+                  return ios;
+                default:
+                  throw UnsupportedError('Stub de CI, plataforma no soportada.');
+              }
+            }
+
+            static const FirebaseOptions android = FirebaseOptions(
+              apiKey: 'ci-stub',
+              appId: '1:000000000000:android:ci-stub',
+              messagingSenderId: '000000000000',
+              projectId: 'ci-stub',
+            );
+
+            static const FirebaseOptions ios = FirebaseOptions(
+              apiKey: 'ci-stub',
+              appId: '1:000000000000:ios:ci-stub',
+              messagingSenderId: '000000000000',
+              projectId: 'ci-stub',
+              iosBundleId: 'es.zaitec.styleSync',
+            );
+          }
+          DART
+
+      # Los errores y warnings rompen CI. Los infos de lint heredados del
+      # código de prácticas se muestran pero no bloquean, para limpiarlos
+      # en una tanda aparte sin mezclarlos con este arreglo.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test

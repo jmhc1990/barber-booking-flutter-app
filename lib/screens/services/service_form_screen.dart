@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../../models/services.dart';
-import '../../../services/catalog_service.dart';
+import '../../models/services.dart';
+import '../../services/catalog_service.dart';
 
 class ServiceFormScreen extends StatefulWidget {
   final ModeloServicio? servicio; // Si es null, se crea uno nuevo
