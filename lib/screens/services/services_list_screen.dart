@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import '../../../models/services.dart';
-import '../../../services/catalog_service.dart';
+import '../../models/services.dart';
+import '../../services/catalog_service.dart';
 import './service_form_screen.dart';
 import '../../core/theme/app_colors.dart';
 
