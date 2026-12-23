@@ -1,0 +1,79 @@
+name: Deploy web to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generate firebase_options.dart for web
+        env:
+          API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
+          APP_ID: ${{ vars.FIREBASE_WEB_APP_ID }}
+          AUTH_DOMAIN: ${{ vars.FIREBASE_WEB_AUTH_DOMAIN }}
+          PROJECT_ID: ${{ vars.FIREBASE_WEB_PROJECT_ID }}
+          STORAGE_BUCKET: ${{ vars.FIREBASE_WEB_STORAGE_BUCKET }}
+          SENDER_ID: ${{ vars.FIREBASE_WEB_MESSAGING_SENDER_ID }}
+          MEASUREMENT_ID: ${{ vars.FIREBASE_WEB_MEASUREMENT_ID }}
+        run: |
+          for v in API_KEY APP_ID AUTH_DOMAIN PROJECT_ID STORAGE_BUCKET SENDER_ID; do
+            if [ -z "${!v}" ]; then echo "Falta variable $v"; exit 1; fi
+          done
+          cat > lib/firebase_options.dart <<DART
+          import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+          import 'package:flutter/foundation.dart'
+              show defaultTargetPlatform, kIsWeb, TargetPlatform;
+          class DefaultFirebaseOptions {
+            static FirebaseOptions get currentPlatform {
+              if (kIsWeb) return web;
+              switch (defaultTargetPlatform) {
+                case TargetPlatform.android:
+                  return android;
+                case TargetPlatform.iOS:
+                  return ios;
+                default:
+                  throw UnsupportedError('Plataforma no soportada.');
+              }
+            }
+            static const FirebaseOptions web = FirebaseOptions(
+              apiKey: '$API_KEY',
+              appId: '$APP_ID',
+              messagingSenderId: '$SENDER_ID',
+              projectId: '$PROJECT_ID',
+              authDomain: '$AUTH_DOMAIN',
+              storageBucket: '$STORAGE_BUCKET',
+              measurementId: '$MEASUREMENT_ID',
+            );
+            static const FirebaseOptions android = web;
+            static const FirebaseOptions ios = web;
+          }
+          DART
+      - name: Build web
+        run: flutter build web --release --base-href /barber-booking-flutter-app/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
