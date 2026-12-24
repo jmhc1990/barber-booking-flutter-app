@@ -71,10 +71,10 @@ class _LoginScreenState extends State<LoginScreen> {
  
     return Consumer<AuthController>(
       builder: (context, controller, _) {
-        return Scaffold(
-          backgroundColor: bg,
+        return Scaffold(extendBodyBehindAppBar: true,
+          backgroundColor: bg.withValues(alpha: 0),
           appBar: AppBar(
-            backgroundColor: bg,
+            backgroundColor: bg.withValues(alpha: 0),
             elevation: 0,
             automaticallyImplyLeading: false,
             actions: [
@@ -88,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ],
           ),
-          body: SafeArea(
+          body: VintageBarberBackground(isDark: isDark, child: SafeArea(
             child: SingleChildScrollView(
               // Evita el overflow amarillo/negro
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -275,10 +275,4 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
-          ),
-        );
-      },
-    );
-  }
-}
-
+)         ),);},);}} 
