@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Logo de StyleSync: las tijeras originales de inicio con un toque
-/// premium vintage (doble aro dorado y rombos decorativos).
+/// Logo ALTERNATIVO de StyleSync, estilo peluqueria speakeasy vintage
+/// premium: arco art deco verde oscuro, filete dorado y las tijeras.
+/// Diseno original. No sustituye al logo actual hasta el OK de Jose.
 class StyleSyncLogo extends StatelessWidget {
   const StyleSyncLogo({super.key, this.size = 96});
 
@@ -12,8 +13,14 @@ class StyleSyncLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final arch = BorderRadius.only(
+      topLeft: Radius.circular(size * 0.5),
+      topRight: Radius.circular(size * 0.5),
+      bottomLeft: Radius.circular(size * 0.08),
+      bottomRight: Radius.circular(size * 0.08),
+    );
     return Semantics(
-      label: 'Logo de StyleSync',
+      label: 'Logo alternativo de StyleSync',
       image: true,
       child: SizedBox(
         width: size,
@@ -25,34 +32,36 @@ class StyleSyncLogo extends StatelessWidget {
               width: size,
               height: size,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: const RadialGradient(
-                  colors: [Color(0xFF2A2114), Color(0xFF14100B)],
+                borderRadius: arch,
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF17352B), Color(0xFF0B0F0D)],
                 ),
                 border: Border.all(color: _gold, width: size * 0.028),
                 boxShadow: [
                   BoxShadow(
-                    color: _gold.withValues(alpha: 0.35),
-                    blurRadius: size * 0.22,
-                    spreadRadius: size * 0.02,
+                    color: _gold.withValues(alpha: 0.3),
+                    blurRadius: size * 0.2,
+                    spreadRadius: size * 0.015,
                   ),
                 ],
               ),
             ),
             Container(
               width: size * 0.86,
-              height: size * 0.86,
+              height: size * 0.9,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
+                borderRadius: arch,
                 border: Border.all(
-                  color: _goldSoft.withValues(alpha: 0.65),
+                  color: _goldSoft.withValues(alpha: 0.7),
                   width: 1,
                 ),
               ),
             ),
-            Icon(Icons.content_cut, size: size * 0.46, color: _gold),
-            Positioned(top: size * 0.045, child: _diamond(size)),
-            Positioned(bottom: size * 0.045, child: _diamond(size)),
+            Positioned(top: size * 0.1, child: _diamond(size)),
+            Icon(Icons.content_cut, size: size * 0.44, color: _gold),
+            Positioned(bottom: size * 0.07, child: _diamond(size)),
           ],
         ),
       ),
@@ -60,7 +69,7 @@ class StyleSyncLogo extends StatelessWidget {
   }
 
   Widget _diamond(double size) {
-    final side = size * 0.07;
+    final side = size * 0.065;
     return Transform.rotate(
       angle: 0.7853981633974483,
       child: Container(width: side, height: side, color: _gold),
