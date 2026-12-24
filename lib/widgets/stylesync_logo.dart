@@ -287,8 +287,8 @@ class _VintageBarberPainter extends CustomPainter {
     }
     final veil = Paint()
       ..shader = RadialGradient(colors: [
-        (isDark ? Colors.black : const Color(0xFFFFF6E3)).withValues(alpha: 0.62),
-        (isDark ? Colors.black : const Color(0xFFFFF6E3)).withValues(alpha: 0.08),
+        (isDark ? Colors.black : const Color(0xFFFFF6E3)).withValues(alpha: 0.86),
+        (isDark ? Colors.black : const Color(0xFFFFF6E3)).withValues(alpha: 0.25),
       ]).createShader(Offset.zero & size);
     c.drawRect(Offset.zero & size, veil);
   }
