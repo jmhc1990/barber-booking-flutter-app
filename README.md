@@ -1,4 +1,4 @@
-# StyleSync, gestión de reservas para barberías
+# TuBarbería, gestión de reservas para barberías
 
 Aplicación móvil multiplataforma desarrollada en **Flutter** y **Firebase**
 para gestionar citas, servicios, personal y vacaciones en una barbería.
@@ -20,7 +20,7 @@ seguridad de Firestore por rol.
   cliente solo cancela su cita, el personal solo cambia el estado de las
   suyas, el catálogo y el personal solo los escribe el administrador y el
   resto se deniega por defecto.
-- **Diseño "Obsidian & Gold"**, tema claro y oscuro e idioma español.
+- **Diseño "Obsidian & Gold"**, tema claro y oscuro, idioma español y logo de calavera sobre fondo vintage.
 
 ## Stack
 

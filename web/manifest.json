@@ -1,11 +1,11 @@
 {
-    "name": "StyleSync",
-    "short_name": "StyleSync",
+    "name": "TuBarbería",
+    "short_name": "TuBarbería",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B1714",
     "theme_color": "#0B1714",
-    "description": "StyleSync, gestion de reservas para barberias",
+    "description": "TuBarbería, gestion de reservas para barberias",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

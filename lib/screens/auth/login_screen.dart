@@ -106,7 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
  
                     // Título y subtítulo
                     Text(
-                      'Bienvenido de nuevo',
+                      'TuBarbería',
                       style: GoogleFonts.oswald(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
