@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Logo ALTERNATIVO de StyleSync, estilo peluqueria speakeasy vintage
-/// premium: arco art deco verde oscuro, filete dorado y las tijeras.
-/// Diseno original. No sustituye al logo actual hasta el OK de Jose.
+/// Logo de StyleSync, estilo peluqueria speakeasy vintage premium:
+/// arco art deco verde oscuro, filete dorado y las tijeras.
+/// Diseno original, aprobado por Jose.
 class StyleSyncLogo extends StatelessWidget {
   const StyleSyncLogo({super.key, this.size = 96});
 
@@ -20,7 +20,7 @@ class StyleSyncLogo extends StatelessWidget {
       bottomRight: Radius.circular(size * 0.08),
     );
     return Semantics(
-      label: 'Logo alternativo de StyleSync',
+      label: 'Logo de StyleSync',
       image: true,
       child: SizedBox(
         width: size,
