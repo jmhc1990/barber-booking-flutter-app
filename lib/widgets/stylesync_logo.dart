@@ -9,7 +9,7 @@ class StyleSyncLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Logo de StyleSync: calavera con cuernos y tijeras en ojos y '
+      label: 'Logo de TuBarbería: calavera con cuernos y tijeras en ojos y '
           'nariz, tatuaje vintage sobre fondo de barberia speakeasy',
       image: true,
       child: SizedBox(

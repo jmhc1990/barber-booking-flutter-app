@@ -44,7 +44,7 @@ class BarberApp extends StatelessWidget {
               Locale('es', 'ES'),
             ],
             locale: const Locale('es', 'ES'), // Establecer español como idioma predeterminado
-            title: 'Barber App',
+            title: 'TuBarbería',
             debugShowCheckedModeBanner: false,
             themeMode: themeController.isDark ? ThemeMode.dark : ThemeMode.light,
             theme: ThemeData(

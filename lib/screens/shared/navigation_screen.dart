@@ -82,7 +82,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
       appBar: AppBar(
         title: Text(widget.role == RolUsuario.admin
             ? 'Panel de administración'
-            : 'StyleSync'),
+            : 'TuBarbería'),
         actions: [
           IconButton(
             onPressed: () => Navigator.push(
